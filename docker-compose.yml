@@ -1,0 +1,30 @@
+services:
+  sam2-service:
+    build: .
+    image: sam2-service:latest
+    container_name: sam2-service
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./weights:/app/weights:ro
+    environment:
+      - SAM2_CHECKPOINT=/app/weights/sam2.1_hiera_tiny.pt
+      - SAM2_MODEL_CFG=/app/weights/sam2.1_hiera_t.yaml
+      - SAM2_DEVICE=auto
+      - SAM2_EAGER_LOAD=false
+      - SAM2_MOCK=false
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    # 如服务器无 NVIDIA GPU，请注释掉下面 deploy 配置块
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

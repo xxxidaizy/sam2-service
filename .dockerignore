@@ -1,0 +1,12 @@
+.git
+.gitignore
+.gitattributes
+.venv
+.venv*
+__pycache__
+*.py[cod]
+.pytest_cache
+.DS_Store
+sam2.log
+tests
+weights/*.pt
